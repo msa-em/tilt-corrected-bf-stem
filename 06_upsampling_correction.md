@@ -24,33 +24,7 @@ parallax = parallax.subpixel_alignment(
 :::
 
 Note this does not simply perform Fourier upsampling, as can be seen from the additional Thon ring-like oscillations beyond the Nyquist scan-sampling limit.
-Instead, the sub-pixel accurate cross-correlation vector shifts are used to interpolating the virtual BF images stack using [kernel density estimation](wiki:Kernel_density_estimation) (KDE) interpolation [@ophus2016correcting].
+Instead, the sub-pixel accurate cross-correlation vector shifts are used to interpolate the virtual BF images stack using [kernel density estimation](wiki:Kernel_density_estimation) (KDE) interpolation [@ophus2016correcting].
+Each pixel of every virtual BF image is placed at its shifted position on a grid that is finer than the scan by the upsampling factor, and its intensity is distributed to the four nearest grid points using bilinear weights.
+The weights are accumulated in a second array, both arrays are smoothed with a Gaussian kernel, and the upsampled image is their ratio.
 Play around with the slider above to get a sense of how much additional resolution can be gained using KDE interpolation.
-
-### Aberration Correction
-
-Notice how the aligned and upsampled virtual BF images we have investigated so far all have BF CTEM-like contrast.
-To account for this, and obtain contrast similar to that of the projected potential, we can use the estimated aberration coefficients to perform contrast transfer function (CTF) correction.
-
-This correction can take many forms, but in `py4DSTEM` we choose to simply flip the sign of the even aberration coefficients and correct the asymmetry introduced by odd aberration coefficients using the following Fourier-space filter {cite:p}`lupini2016rapid,varnavides2023iterative`
-
-```{math}
-:label: aberration_correction_eq
-\xi(\boldsymbol{k}) =  \mathrm{sign} \left[ \sin\left(\chi^{\mathrm{even}}(\boldsymbol{k})\right) \right] \times \exp \left[-\mathrm{i} \chi^{\mathrm{odd}}(\boldsymbol{k}) \right]
-```
-
-:::{figure} #app:py4dstem_parallax_correction
-:name: py4dstem_parallax_correction
-**Aberration correction of the KDE upsampled image.**
-:::
-
-[](#py4dstem_parallax_correction) plots the aberration-corrected image following upsampling, which can be achieved using the following `py4DSTEM` snipppet:
-
-```python
-parallax = parallax.aberration_correct(
-    use_CTF_fit=True,
-    figsize=(6,3),
-    cmap='gray',
-)
-```
-

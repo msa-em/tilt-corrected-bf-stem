@@ -2,7 +2,7 @@
 version: 1
 project:
   id: msa-em-tilt-corrected-bf-stem-1
-  title: Tilt-Corrected BF-STEM
+  title: Tilt-Corrected Bright-Field Scanning Transmission Electron Microscopy
   description: Computational article on the tilt-corrected bright-field STEM technique -- a dose efficient phase contrast imaging modality which utilizes the principle of reciprocity.
   jupyter: true
   #  jupyter:
@@ -22,7 +22,7 @@ project:
   authors:
     - name: Georgios Varnavides
       corresponding: true
-      email: gvarnavides@berkeley.edu
+      email: G.Varnavides@tudelft.nl
       orcid: 0000-0001-8338-3323
       affiliations:
         - id: miller
@@ -106,5 +106,8 @@ project:
     XEDS: x-ray energy dispersive spectrometry 
     KDE: kernel density estimation
     CTF: contrast transfer function
+    SNR: signal-to-noise ratio
+    DPC: differential phase contrast
+    iCoM: integrated center of mass
 site:
   template: book-theme
