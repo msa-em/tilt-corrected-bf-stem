@@ -1,0 +1,13 @@
+{
+  "energy_eV": 300000.0,
+  "semiangle_cutoff_mrad": 4.0,
+  "defocus_A": 15000.0,
+  "C12_A": 3000.0,
+  "phi12_deg": 30.0,
+  "detector_rotation_scipy_deg": -15.0,
+  "rotation_Q_to_R_py4DSTEM_deg": 15.0,
+  "scan_step_A": 10.666666666666666,
+  "dose_e_per_A2": 100.0,
+  "Q_pixel_size_mrad": 0.1538085070134974,
+  "abtem_version": "1.0.9"
+}

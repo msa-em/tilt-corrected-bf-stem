@@ -2,17 +2,20 @@ name: tilt-corrected-bf-stem
 channels:
   - conda-forge
 dependencies:
-  - numpy
+  - python=3.12
+  - numpy<2
   - scipy
   - h5py
   - matplotlib
   - ipympl
-  - py4DSTEM
   - ipywidgets
+  - colorspacious
   - jupyterlab
   - jupyterlab-myst
   - 'nodejs>=20,<21'
   - mystmd
   - pip
   - pip:
+    - py4DSTEM==0.14.18
+    - abtem==1.0.9 # last abTEM release compatible with numpy<2, which py4DSTEM 0.14 requires
     - https://raw.githubusercontent.com/gvarnavi/TemGymLite/main/dist/temgymlite-0.6.0.0-py3-none-any.whl # TemGymLite
